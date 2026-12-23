@@ -57,8 +57,9 @@ test('se edita un producto con atributos del rubro y se ve el resultado', async 
 
   await page.getByPlaceholder(/Buscar/).first().fill(datos.productoRenombrado);
   await esperarCarga(page);
-  await expect(page.getByText(datos.productoRenombrado).first()).toBeVisible();
-  await expect(page.getByText(formatoPrecio(datos.precioNuevo))).toBeVisible();
+  const producto = page.getByRole('row').filter({ hasText: datos.productoRenombrado });
+  await expect(producto).toBeVisible();
+  await expect(producto.getByText(formatoPrecio(datos.precioNuevo), { exact: true })).toBeVisible();
 
   sinErrores(ojo, 'edición de producto');
 });

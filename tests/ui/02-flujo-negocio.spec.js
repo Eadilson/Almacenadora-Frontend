@@ -53,7 +53,7 @@ test.describe('flujo de un comercio, de principio a fin', () => {
 
     // El diálogo se cierra solo: es la señal de que la operación salió bien.
     await expect(dialogo).toBeHidden();
-    await expect(page.getByText(datos.proveedor).first()).toBeVisible();
+    await expect(page.getByRole('row').filter({ hasText: datos.proveedor })).toBeVisible();
 
     sinErrores(ojo, 'alta de proveedor');
   });
@@ -101,7 +101,7 @@ test.describe('flujo de un comercio, de principio a fin', () => {
     await esperarCarga(page);
     await page.getByPlaceholder(/Buscar/).first().fill(datos.sku);
     await esperarCarga(page);
-    await expect(page.getByText(datos.sku).first()).toBeVisible();
+    await expect(page.getByText(datos.sku, { exact: true }).filter({ visible: true })).toBeVisible();
 
     sinErrores(ojo, 'alta de producto');
   });
@@ -207,7 +207,7 @@ test.describe('flujo de un comercio, de principio a fin', () => {
     await dialogo.getByRole('button', { name: 'Crear cliente' }).click();
 
     await expect(dialogo).toBeHidden();
-    await expect(page.getByText(datos.cliente).first()).toBeVisible();
+    await expect(page.getByRole('row').filter({ hasText: datos.cliente })).toBeVisible();
 
     sinErrores(ojo, 'alta de cliente');
   });
@@ -297,8 +297,9 @@ test.describe('flujo de un comercio, de principio a fin', () => {
     // Se espera a que el panel esté pintado antes de leerlo: `esperarCarga` solo
     // vigila el indicador de carga, y leer el texto justo después puede pillar la
     // página todavía en blanco.
-    await expect(page.getByRole('heading', { name: /Buen día/ })).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByText('Lo que más se vende')).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('heading', { name: /^Buenos días,/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('heading', { name: 'Productos más vendidos' })).toBeVisible();
+    await expect(page.getByText(datos.producto, { exact: true })).toBeVisible();
 
     const cuerpo = await page.locator('body').innerText();
     expect(cuerpo).toMatch(/Q\s?[\d,]+\.\d{2}/);

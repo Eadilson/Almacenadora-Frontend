@@ -24,7 +24,7 @@ export default defineConfig({
   reporter: [['list']],
 
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:5173',
     // El seguimiento y las capturas solo al fallar: en verde no aportan y ocupan.
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

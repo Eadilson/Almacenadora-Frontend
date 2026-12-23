@@ -16,7 +16,7 @@ test.describe('recorrido general', () => {
 
     await entrar(page);
 
-    await expect(page.getByRole('heading', { name: /Buen día/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Buenos días,/ })).toBeVisible();
     sinErrores(ojo, 'panel');
   });
 
@@ -25,8 +25,8 @@ test.describe('recorrido general', () => {
     await esperarCarga(page);
 
     // Las tarjetas del período: si el panel funciona, traen importes en quetzales.
-    await expect(page.getByText('Vendido').first()).toBeVisible();
-    await expect(page.getByText('Ventas', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Ventas del período', { exact: true })).toBeVisible();
+    await expect(page.getByText('Total de ventas', { exact: true })).toBeVisible();
 
     const cuerpo = await page.locator('body').innerText();
     expect(cuerpo, 'el panel debería mostrar importes en quetzales').toMatch(/Q\s?[\d,]+\.\d{2}/);
@@ -45,6 +45,7 @@ test.describe('recorrido general', () => {
       { ruta: '/clientes', titulo: /Clientes/ },
       { ruta: '/creditos', titulo: /Cartera/ },
       { ruta: '/abonos', titulo: /Abonos/ },
+      { ruta: '/caja', titulo: 'Caja' },
       { ruta: '/reportes', titulo: /Reportes/ },
       { ruta: '/usuarios', titulo: /Usuarios/ },
       { ruta: '/roles', titulo: /Roles/ },

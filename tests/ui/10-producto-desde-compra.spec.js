@@ -85,7 +85,7 @@ test.describe('producto nuevo desde una compra', () => {
     await esperarCarga(page);
     await page.getByPlaceholder(/Buscar/).first().fill(datos.producto);
     await esperarCarga(page);
-    await expect(page.getByText(datos.producto).first()).toBeVisible();
+    await expect(page.getByText(datos.producto, { exact: true }).filter({ visible: true })).toBeVisible();
 
     sinErrores(ojo, 'alta de producto desde una compra');
   });

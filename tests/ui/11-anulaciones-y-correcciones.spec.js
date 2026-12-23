@@ -179,7 +179,7 @@ test.describe('anulaciones y correcciones', () => {
     await esperarCarga(page);
     await page.getByPlaceholder(/Buscar/).first().fill(datos.producto);
     await esperarCarga(page);
-    await page.getByText(datos.producto).first().click();
+    await page.getByText(datos.producto, { exact: true }).filter({ visible: true }).click();
     await esperarCarga(page);
     const productId = page.url().match(/\/productos\/([a-f0-9]{24})/)?.[1];
     expect(productId).toBeTruthy();
@@ -189,7 +189,7 @@ test.describe('anulaciones y correcciones', () => {
     await esperarCarga(page);
     await page.getByLabel('Buscar productos').fill(datos.producto);
     await esperarCarga(page);
-    await page.getByLabel(`Mover existencias de ${datos.producto}`).click();
+    await page.getByRole('button', { name: `Mover existencias de ${datos.producto}` }).click();
 
     const dialogoAjuste = page.getByRole('dialog');
     await expect(dialogoAjuste).toBeVisible();

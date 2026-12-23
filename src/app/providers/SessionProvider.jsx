@@ -55,12 +55,13 @@ export function SessionProvider({ children }) {
   );
 
   const clearSession = useCallback(() => {
+    queryClient.clear();
     clearAccessToken();
     setActiveBranchContext(null);
     setUser(null);
     setTenant(null);
     setStatus('unauthenticated');
-  }, []);
+  }, [queryClient]);
 
   // Rehidratación al cargar la aplicación.
   useEffect(() => {
@@ -96,22 +97,24 @@ export function SessionProvider({ children }) {
     () =>
       onSessionChange((authenticated) => {
         if (!authenticated) {
+          queryClient.clear();
           setActiveBranchContext(null);
           setUser(null);
           setTenant(null);
           setStatus('unauthenticated');
         }
       }),
-    [],
+    [queryClient],
   );
 
   const login = useCallback(
     async (credentials) => {
       const session = await authApi.login(credentials);
+      queryClient.clear();
       setAccessToken(session.accessToken ?? null);
       applySession(session);
     },
-    [applySession],
+    [applySession, queryClient],
   );
 
   const logout = useCallback(async () => {

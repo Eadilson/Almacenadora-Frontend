@@ -37,11 +37,11 @@ test.describe('administración', () => {
     await expect(page.getByRole('row').nth(1)).toBeVisible();
 
     // Quien está mirando aparece marcado como tal.
-    await expect(page.getByText('(usted)')).toBeVisible();
+    await expect(page.getByRole('table').getByText('(usted)', { exact: true })).toBeVisible();
 
     await page.goto('/roles');
     await esperarCarga(page);
-    await expect(page.getByText('Propietario').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Propietario/ })).toBeVisible();
 
     sinErrores(ojo, 'usuarios y roles');
   });
@@ -123,9 +123,10 @@ test.describe('administración', () => {
     await dialogo.getByRole('button', { name: 'Crear usuario' }).click();
     await expect(dialogo).toBeHidden({ timeout: 20_000 });
 
-    await expect(page.getByText(datos.correo)).toBeVisible();
+    const usuario = page.getByRole('row').filter({ hasText: datos.correo });
+    await expect(usuario).toBeVisible();
     // Se marca que entra con una clave prestada.
-    await expect(page.getByText('Clave temporal').first()).toBeVisible();
+    await expect(usuario.getByText('Clave temporal')).toBeVisible();
 
     sinErrores(ojo, 'alta de persona');
   });
@@ -297,7 +298,7 @@ test.describe('administración', () => {
     const contexto = await browser.newContext();
     const otra = await contexto.newPage();
 
-    await otra.goto('http://localhost:5173/login');
+    await otra.goto(new URL('/login', page.url()).href);
     await otra.getByLabel(/Correo electrónico/).fill(datos.correo);
     await otra.getByLabel(/^Contraseña/).fill(datos.clavePropia);
     await otra.getByRole('button', { name: 'Entrar' }).click();

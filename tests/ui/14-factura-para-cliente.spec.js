@@ -57,7 +57,7 @@ test('el costo y la utilidad se ven en pantalla pero no salen impresos', async (
   const buscadorCompra = page.getByLabel('Buscar productos');
   await buscadorCompra.fill(codigo);
   await esperarCarga(page);
-  await page.getByRole('button', { name: new RegExp(codigo) }).first().click();
+  await page.getByRole('main').getByRole('button', { name: new RegExp(codigo) }).click();
   await page.getByLabel(`Cantidad de ${datos.producto}`).fill('5');
   await page.getByLabel(`Costo de ${datos.producto}`).fill(datos.costo);
   await page.getByRole('button', { name: /Crear y confirmar/ }).click();
@@ -87,7 +87,7 @@ test('el costo y la utilidad se ven en pantalla pero no salen impresos', async (
   await expect(page).toHaveURL(/\/ventas\/[a-f0-9]{24}/, { timeout: 20_000 });
   await esperarCarga(page);
 
-  const filaUtilidad = page.getByText('Utilidad', { exact: true });
+  const filaUtilidad = page.getByText(/^Utilidad\s+Q/);
 
   // En pantalla, con el permiso de costos, ambos se ven.
   await expect(page.getByRole('columnheader', { name: 'Costo' })).toBeVisible();
